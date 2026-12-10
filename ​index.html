@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0a192f">
+<link rel="manifest" href="manifest.webmanifest">
+<title>BLACK DENGAR CYBER 96 GANG | Official Portal</title>
+
+<style>
+:root {
+  --primary-neon:#00e5ff;
+  --secondary-neon:#0077ff;
+  --card-bg:rgba(10,25,47,.85);
+  --input-bg:#031124;
+  --border-color:rgba(0,229,255,.25);
+  --text-main:#e6f1ff;
+  --text-muted:#8892b0;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+  font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body {
+  min-height:100vh;
+  background:linear-gradient(135deg,#020c1b 0%,#0a192f 50%,#020c1b 100%);
+  color:var(--text-main);
+  padding:25px 15px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.wrapper {
+  width:100%;
+  max-width:820px;
+  margin:0 auto;
+}
+
+.brand-header {
+  text-align:center;
+  padding:20px 10px 35px;
+}
+
+.brand-avatar {
+  width:95px;
+  height:95px;
+  margin:0 auto 18px;
+  border-radius:50%;
+  padding:3px;
+  background:linear-gradient(135deg,var(--primary-neon),var(--secondary-neon));
+  box-shadow:0 0 25px rgba(0,229,255,.4);
+  transition:transform .3s ease;
+}
+
+.brand-avatar:hover {
+  transform:scale(1.05);
+}
+
+.brand-avatar img {
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  display:block;
+}
+
+.brand-title {
+  font-size:26px;
+  letter-spacing:1.5px;
+  color:var(--primary-neon);
+  text-transform:uppercase;
+  text-shadow:0 0 10px rgba(0,229,255,.3);
+}
+
+.brand-subtitle {
+  margin-top:6px;
+  font-size:13.5px;
+  color:var(--text-muted);
+  letter-spacing:.8px;
+}
+
+.portal-card {
+  background:var(--card-bg);
+  backdrop-filter:blur(12px);
+  border:1px solid var(--border-color);
+  border-radius:16px;
+  padding:30px;
+  box-shadow:0 20px 40px rgba(0,0,0,.6);
+  margin-bottom:25px;
+}
+
+.portal-card h2 {
+  font-size:21px;
+  color:var(--primary-neon);
+  margin-bottom:22px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border-bottom:1px solid rgba(0,229,255,.15);
+  padding-bottom:12px;
+}
+
+.alert-info {
+  background:rgba(0,229,255,.08);
+  border-right:4px solid var(--primary-neon);
+  border-radius:8px;
+  padding:14px 16px;
+  font-size:13px;
+  line-height:1.6;
+  color:#b0e0e6;
+  margin-bottom:24px;
+}
+
+.grid-2 {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+.form-group {
+  margin-bottom:18px;
+}
+
+.form-group label {
+  display:block;
+  font-size:13.5px;
+  color:var(--text-main);
+  margin-bottom:8px;
+  font-weight:500;
+}
+
+.form-control {
+  width:100%;
+  background:var(--input-bg);
+  border:1px solid #112240;
+  border-radius:8px;
+  padding:12px 14px;
+  color:#fff;
+  font-size:14px;
+  transition:all .25s ease;
+}
+
+.form-control:focus {
+  border-color:var(--primary-neon);
+  box-shadow:0 0 12px rgba(0,229,255,.2);
+  outline:none;
+}
+
+textarea.form-control {
+  min-height:110px;
+  resize:vertical;
+}
+
+.submit-btn {
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:8px;
+  background:linear-gradient(90deg,var(--secondary-neon),var(--primary-neon));
+  color:#020c1b;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.5px;
+  cursor:pointer;
+  margin-top:10px;
+  transition:all .3s ease;
+}
+
+.submit-btn:hover {
+  box-shadow:0 0 20px rgba(0,229,255,.4);
+  opacity:.95;
+}
+
+.submit-btn:disabled {
+  background:#233554;
+  color:#8892b0;
+  cursor:not-allowed;
+  box-shadow:none;
+}
+
+.response-card {
+  display:none;
+  margin-top:22px;
+  padding:18px;
+  border-radius:8px;
+  background:rgba(0,229,255,.07);
+  border:1px solid var(--primary-neon);
+  color:#64ffda;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.credits-card {
+  text-align:center;
+  padding:22px;
+  background:var(--card-bg);
+  border:1px solid var(--border-color);
+  border-radius:16px;
+  font-size:13px;
+  line-height:1.8;
+  color:var(--text-muted);
+}
+
+.credits-card strong {
+  color:var(--primary-neon);
+  font-size:14px;
+}
+
+footer {
+  text-align:center;
+  margin-top:25px;
+  color:var(--text-muted);
+  font-size:12px;
+  line-height:1.5;
+}
+
+@media(max-width:650px) {
+  .grid-2 {
+    grid-template-columns:1fr;
+    gap:0;
+  }
+
+  .portal-card {
+    padding:20px;
+  }
+
+  .brand-title {
+    font-size:22px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrapper">
+
+<header class="brand-header">
+
+<div class="brand-avatar">
+<a href="https://ibb.co/GY78yNY" target="_blank" rel="noopener noreferrer">
+<img src="https://i.ibb.co/MwntrQw/20261124-120838.png" alt="BLACK DENGAR Logo">
+</a>
+</div>
+
+<h1 class="brand-title">BLACK DENGAR CYBER 96 GANG</h1>
+
+<p class="brand-subtitle">
+CYBER SECURITY OFFICIAL
+</p>
+
+</header>
+
+<main class="portal-card">
+
+<h2>🛡️ Submit a Report</h2>
+
+<div class="alert-info">
+শুধুমাত্র সত্যিকারের policy violation, scam, impersonation, harmful content বা অন্য বৈধ কারণে রিপোর্ট করুন। ভুল বা মিথ্যা তথ্য দিয়ে রিপোর্ট করবেন না।
+</div>
+
+<form id="cyberForm"
+action="https://formspree.io/f/xbjnqvbd"
+method="POST"
+enctype="multipart/form-data">
+
+<div class="grid-2">
+
+<div class="form-group">
+<label for="platform">Platform</label>
+<select id="platform" name="Platform" class="form-control" required>
+<option value="">-- Select Platform --</option>
+<option value="Facebook">Facebook</option>
+<option value="TikTok">TikTok</option>
+<option value="Instagram">Instagram</option>
+<option value="YouTube">YouTube</option>
+<option value="Website">Website</option>
+<option value="Other">Other</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="category">Report Category</label>
+<select id="category" name="Report_Category" class="form-control" required>
+<option value="">-- Select Reason --</option>
+<option value="Scam / Fraud">Scam / Fraud</option>
+<option value="Impersonation">Impersonation</option>
+<option value="Harassment">Harassment</option>
+<option value="Privacy Violation">Privacy Violation</option>
+<option value="Non-consensual Content">Non-consensual Content</option>
+<option value="Adult / Sexual Content">Adult / Sexual Content</option>
+<option value="Copyright">Copyright</option>
+<option value="Other">Other</option>
+</select>
+</div>
+
+</div>
+
+<div class="form-group">
+<label for="url">Content / Profile URL</label>
+<input type="url" id="url" name="Target_URL"
+class="form-control"
+placeholder="https://example.com/..." required>
+</div>
+
+<div class="form-group">
+<label for="name">Your Name</label>
+<input type="text" id="name" name="Reporter_Name"
+class="form-control"
+placeholder="আপনার নাম" required>
+</div>
+
+<div class="form-group">
+<label for="email">Contact Email</label>
+<input type="email" id="email" name="Reporter_Email"
+class="form-control"
+placeholder="example@email.com" required>
+</div>
+
+<div class="form-group">
+<label for="details">Report Details</label>
+<textarea id="details" name="Report_Details"
+class="form-control"
+placeholder="কেন এটি রিপোর্ট করছেন বিস্তারিত লিখুন..."
+required></textarea>
+</div>
+
+<div class="form-group">
+<label for="evidence">Screenshot / Evidence</label>
+<input type="file" id="evidence" name="Evidence_File"
+class="form-control" accept="image/*,.pdf">
+</div>
+
+<input type="hidden" id="reportRefId" name="Generated_Report_ID">
+
+<button type="submit" id="btnSubmit" class="submit-btn">
+🚀 SUBMIT REPORT
+</button>
+
+</form>
+
+<div id="statusAlert" class="response-card">
+✅ <strong>Report Submitted</strong><br><br>
+আপনার রিপোর্ট গ্রহণ করা হয়েছে।<br>
+Report ID:
+<strong id="displayId" style="color:var(--primary-neon);"></strong>
+<br><br>
+এই ID সংরক্ষণ করে রাখুন।
+</div>
+
+</main>
+
+<section class="credits-card">
+
+<p>OWNER</p>
+<strong>❮ 𝐁𝐋𝐀𝐂𝐊 𝐃𝐄𝐍𝐆𝐀𝐑 𝐇𝐑𝐈𝐃𝐎𝐘 ❯</strong>
+
+<br><br>
+
+<p>TEAM</p>
+<strong>BLACK DENGAR CYBER 96 GANG</strong>
+
+</section>
+
+<footer>
+© 2026 BLACK DENGAR CYBER 96 GANG<br>
+Reports are reviewed and handled according to applicable platform policies.
+</footer>
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function() {
+    navigator.serviceWorker.register("./sw.js").catch(function() {});
+  });
+}
+
+const formElement = document.getElementById("cyberForm");
+const alertBox = document.getElementById("statusAlert");
+const idOutput = document.getElementById("displayId");
+const hiddenInput = document.getElementById("reportRefId");
+const actionBtn = document.getElementById("btnSubmit");
+
+formElement.addEventListener("submit", async function(e) {
+
+e.preventDefault();
+
+const rand = Math.floor(100000 + Math.random() * 900000);
+const generatedCode = "BDCS-" + new Date().getFullYear() + "-" + rand;
+
+idOutput.textContent = generatedCode;
+hiddenInput.value = generatedCode;
+
+actionBtn.disabled = true;
+actionBtn.textContent = "Sending Report...";
+
+try {
+
+const payload = new FormData(formElement);
+
+const response = await fetch(formElement.action, {
+method:"POST",
+body:payload,
+headers:{
+'Accept':'application/json'
+}
+});
+
+if (!response.ok) {
+throw new Error("Submission failed");
+}
+
+alertBox.style.display = "block";
+formElement.reset();
+
+} catch(err) {
+
+alert("রিপোর্ট পাঠানো যায়নি। আবার চেষ্টা করুন।");
+
+} finally {
+
+actionBtn.disabled = false;
+actionBtn.textContent = "🚀 SUBMIT REPORT";
+
+window.scrollTo({
+top:document.body.scrollHeight,
+behavior:"smooth"
+});
+
+}
+
+});
+
+});
+</script>
+
+</body>
+  </html>
